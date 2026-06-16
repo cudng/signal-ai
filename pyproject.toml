@@ -12,6 +12,11 @@ dependencies = [
 [project.scripts]
 signalai = "signalai.cli:main"
 
+[dependency-groups]
+dev = [
+    "ruff>=0.15.17",
+]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
