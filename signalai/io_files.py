@@ -18,3 +18,8 @@ def write_json(results: list[ClassifiedRequest], path: str) -> None:
     records_list = records_adapter.dump_json(results, indent=2)
     with open(path, "wb") as f:
         f.write(records_list)
+
+
+def write_text(text: str, path: str) -> None:
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)

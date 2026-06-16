@@ -8,6 +8,7 @@ __pycache__/
 TODO.md
 sub_steps.md
 REQUIREMENTS.md
+/outputs
 # Distribution / packaging
 .Python
 build/
