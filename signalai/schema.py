@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, Field
 
 
 class RequestRecord(BaseModel):
@@ -12,7 +12,6 @@ class RequestRecord(BaseModel):
 
 
 class Extraction(BaseModel):
-    model_config = ConfigDict(extra="forbid")
     category: Literal[
         "автоматизація",
         "інтеграція",

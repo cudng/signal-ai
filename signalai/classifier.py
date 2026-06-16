@@ -1,4 +1,5 @@
 import asyncio
+import re
 from datetime import UTC, datetime
 
 from google.genai.errors import APIError  # noqa
@@ -10,6 +11,11 @@ from signalai.prompts import FALLBACK_QUESTION, REPAIR_PROMPT
 from signalai.schema import ClassifiedRequest, Extraction, RequestRecord
 
 settings = get_settings()
+
+
+def parse_retry_delay(error, default: float = 60.0) -> float:
+    match = re.search(r"retry in ([\d.]+)s", str(error))
+    return float(match.group(1)) if match else default
 
 
 async def classify(record: RequestRecord) -> ClassifiedRequest:
@@ -38,7 +44,16 @@ async def classify(record: RequestRecord) -> ClassifiedRequest:
 
         except APIError as e:
             last_error = f"Attempt {attempt + 1} failed. API error: {e}"
-            if attempt < settings.MAX_RETRIES - 1:
+            if attempt == settings.MAX_RETRIES - 1:
+                break
+            if e.code == 429:
+                delay = parse_retry_delay(e)
+                print(
+                    f"\nRate limit hit — waiting {delay:.0f}s... (request {record.id})",
+                    flush=True,
+                )
+                await asyncio.sleep(delay + 1)
+            else:
                 await asyncio.sleep(2**attempt)
 
     return ClassifiedRequest(
