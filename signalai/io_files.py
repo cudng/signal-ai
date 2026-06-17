@@ -13,7 +13,7 @@ def get_data(path: Path) -> list[RequestRecord]:
 
 
 def write_json(results: list[ClassifiedRequest], path: str) -> None:
-
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
     records_adapter = TypeAdapter(list[ClassifiedRequest])
     records_list = records_adapter.dump_json(results, indent=2)
     with open(path, "wb") as f:
@@ -21,5 +21,6 @@ def write_json(results: list[ClassifiedRequest], path: str) -> None:
 
 
 def write_text(text: str, path: str) -> None:
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
