@@ -1,3 +1,5 @@
+"""Prompt text: system taxonomy, repair prompt, and fallback question."""
+
 SYSTEM_PROMPT = """
 Ти — система тріажу внутрішніх запитів AI-юніту Netpeak. Внутрішні команди
 надсилають вільні запити українською; витягни структуровані поля за схемою.

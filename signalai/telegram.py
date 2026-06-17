@@ -1,3 +1,5 @@
+"""Send an aggregate digest to Telegram via the Bot API."""
+
 import httpx
 
 from signalai.config import get_settings

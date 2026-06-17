@@ -1,3 +1,5 @@
+"""Async batch runner: concurrency-bounded fan-out over all records."""
+
 import asyncio
 
 from signalai.classifier import classify

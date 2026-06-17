@@ -1,3 +1,5 @@
+"""Pydantic models: validated input, LLM extraction, and the final record."""
+
 from datetime import datetime
 from typing import Literal
 

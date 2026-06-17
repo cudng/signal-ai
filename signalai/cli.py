@@ -1,3 +1,5 @@
+"""Command-line entry point wiring the full pipeline together."""
+
 import argparse
 import asyncio
 

@@ -1,3 +1,5 @@
+"""File I/O: read the input CSV, write output JSON and text files."""
+
 import csv
 from pathlib import Path
 

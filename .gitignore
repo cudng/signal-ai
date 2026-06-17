@@ -6,7 +6,6 @@ __pycache__/
 # C extensions
 *.so
 TODO.md
-sub_steps.md
 REQUIREMENTS.md
 /outputs
 # Distribution / packaging

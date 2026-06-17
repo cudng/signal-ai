@@ -1,3 +1,5 @@
+"""Async Gemini client: structured-JSON extraction for a single request."""
+
 from google import genai  # noqa
 from google.genai import types  # noqa
 

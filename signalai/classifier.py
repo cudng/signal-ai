@@ -1,3 +1,5 @@
+"""Per-request orchestration: extract, validate, repair-retry, fallback."""
+
 import asyncio
 import re
 from datetime import UTC, datetime

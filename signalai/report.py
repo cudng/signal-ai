@@ -1,3 +1,5 @@
+"""Aggregate a batch into a summary dict and render the markdown report."""
+
 from collections import Counter
 
 from signalai.schema import ClassifiedRequest
